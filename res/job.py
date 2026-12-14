@@ -190,6 +190,10 @@ def sign(file_path):
 
 
 def sign_one_file(file_path):
+    if BASE_URL == "-2":
+        logging.info("Signing is disabled; skipping %s", file_path)
+        return True
+
     logging.info(f"Signing {file_path}")
     res = create("sign", file_path)
     logging.info(f"Uploaded {file_path}")
@@ -249,6 +253,10 @@ SIGN_EXTENSIONS = [
 
 
 def sign_files(dir_path, only_ext=None):
+    if BASE_URL == "-2":
+        logging.info("Signing is disabled; skipping directory %s", dir_path)
+        return
+
     if only_ext:
         only_ext = only_ext.split(",")
         for i in range(len(only_ext)):
